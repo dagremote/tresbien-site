@@ -124,6 +124,28 @@ code,pre{background:var(--card);border-radius:4px}
 code{padding:.15em .35em;font-size:.9em}
 pre{padding:12px;overflow-x:auto}
 
+/* Notion-rendered pages (notion_source.py) */
+.page pre.code{background:var(--bg);border:1px solid var(--line);font-size:.86rem;
+  line-height:1.55;margin:0 0 1.2em}
+.page pre.code code{background:none;padding:0;font-size:inherit}
+.table-wrap{overflow-x:auto;margin:0 0 1.4em}
+.table-wrap table{border-collapse:collapse;width:100%;font-size:.9rem}
+.table-wrap th,.table-wrap td{border:1px solid var(--line);padding:7px 10px;
+  text-align:left;vertical-align:top}
+.table-wrap th{background:var(--bg);font-weight:600}
+.callout{display:flex;gap:10px;background:var(--bg);border-left:3px solid var(--accent);
+  padding:12px 14px;margin:0 0 1.4em}
+.callout-icon{flex:none;font-size:1.1rem;line-height:1.5}
+.callout-body{min-width:0;flex:1}
+.callout-body pre.code{background:var(--card)}
+.callout-body>:last-child{margin-bottom:0}
+.page-index{columns:2 260px;padding-left:1.2em;margin:0 0 1.4em}
+.page-index li{margin:.25em 0;break-inside:avoid}
+.group-desc{margin:-4px 0 10px;color:var(--muted);font-style:italic}
+.crumb{font-size:.85rem;margin:-8px 0 18px}
+details{margin:0 0 1.1em}
+summary{cursor:pointer;font-weight:600}
+
 /* footer */
 .site-footer{background:var(--navy);padding:20px 0;color:rgba(255,255,255,.7);font-size:.82rem}
 .site-footer a{color:#fff}

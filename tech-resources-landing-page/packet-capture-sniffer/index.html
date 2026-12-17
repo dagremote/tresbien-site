@@ -1,0 +1,130 @@
+<!doctype html>
+<!-- what2no static site v3 | built 2026-12-17 10:58 | generator: build_static_site.py -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Packet capture (sniffer) — What2no</title>
+<meta name="description" content="Things you shouldn&#x27;t try at home, or anywhere really.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <span class="clock" id="clock"></span>
+    <span class="social">
+      <a href="https://www.facebook.com/wreaume" aria-label="Facebook" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg></a>
+      <a href="https://twitter.com/WReaume" aria-label="X" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M18.9 2H22l-6.8 7.7L23.2 22h-6.3l-4.9-6.4L6.3 22H3.2l7.3-8.3L2.8 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L8.3 3.7H6.5L17.8 20z"/></svg></a>
+      <a href="https://www.linkedin.com/in/wreaume/" aria-label="LinkedIn" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 1 1 0 3.5a2.5 2.5 0 0 1 4.98 0zM.5 8h4V24h-4V8zm7.5 0h3.8v2.2h.1c.5-1 1.8-2.2 3.8-2.2 4 0 4.8 2.6 4.8 6.1V24h-4v-7.1c0-1.7 0-3.9-2.4-3.9s-2.7 1.8-2.7 3.8V24H8V8z"/></svg></a>
+    </span>
+  </div>
+</div>
+<header class="site-header" style="background-image:url('/assets/2020/06/cropped-cropped-20181021_120813-2.webp')">
+  <div class="wrap hero-inner">
+    <img class="logo" src="/assets/2021/09/open-24-hrs.gif" alt="Open 24 hours" width="120" height="78">
+    <a class="site-title" href="/">What2no</a>
+    <p class="tagline">Things you shouldn&#x27;t try at home, or anywhere really.</p>
+  </div>
+</header>
+<div class="navbar">
+  <div class="wrap navbar-inner">
+    <a class="home-btn" href="/" aria-label="Home"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 3 2 12h3v9h6v-6h2v6h6v-9h3L12 3z"/></svg></a>
+    <input type="checkbox" id="navtoggle" class="navtoggle">
+    <label for="navtoggle" class="navbtn" aria-label="Menu"><span></span></label>
+    <nav class="site-nav"><ul class="nav-list">
+<li><a href="/">Home</a></li>
+<li class="has-sub"><span class="group">Tech</span><ul class="sub"><li><a href="/tech-resources-landing-page/">Damage Report</a></li><li><a href="/home-networking/">Home-networking</a></li><li><a href="/tech-resources-landing-page/battle-station-wfh-style/">Battle station (WFH style)</a></li></ul></li>
+<li class="has-sub"><span class="group">Automation</span><ul class="sub"><li><a href="/home-automation-2/">Home Automation</a></li><li><a href="/home-automation-2/bedroom-lighting/">Bedroom-lighting fun</a></li><li><a href="/samsung-frame-tv/">Samsung Frame TV</a></li></ul></li>
+<li class="has-sub"><span class="group">Fun</span><ul class="sub"><li><a href="/after-hours-web-fun/">After-hours</a></li><li><a href="/guitar-landing/">Guitar-main</a></li><li><a href="/guitar-links/">Guitar links</a></li><li><a href="/books-landing-page/">Reading room</a></li><li><a href="/for-fun/subcartoons-funnies-memes/">Cartoons-funnies-memes</a></li><li><a href="/brake-job/">Jeep brake job</a></li><li><a href="/for-fun/home/">Working out with the Hulk</a></li><li><a href="/mighty-oaks-from-little-acorns-grow/">Mighty oaks - from little acorns grow</a></li><li><a href="/dogs-and-more-dogs/">Dogs and more dogs</a></li></ul></li>
+<li><a href="/friends-alies/">Friends</a></li>
+<li class="has-sub"><span class="group">About</span><ul class="sub"><li><a href="/about-2/">About this site</a></li><li><a href="/resume/">Resume and experience summary</a></li></ul></li>
+<li><a href="/contact/">Contact</a></li>
+</ul></nav>
+  </div>
+</div>
+<div class="wrap layout">
+  <main id="main">
+    <article class="page">
+      <h1 class="page-title">Packet capture (sniffer)</h1>
+      <p class="crumb"><a href="/tech-resources-landing-page/">&larr; Back to the Field manual</a></p><p><strong>What it&#x27;s for:</strong> seeing the packets themselves, on any interface, filtered down to what matters.</p>
+<div class="callout"><span class="callout-icon">⚡</span><div class="callout-body"><strong>Quick commands</strong><pre class="code"><code class="language-bash">diagnose sniffer packet any &#x27;host x.x.x.x&#x27; 4 25
+diagnose sniffer packet any &#x27;host x.x.x.x and port 443&#x27; 4 0 l
+# Ctrl+C to stop when count is 0</code></pre></div></div>
+<h2>Syntax</h2>
+<pre class="code"><code class="language-bash">diagnose sniffer packet &lt;interface&gt; &#x27;&lt;filter&gt;&#x27; &lt;verbose&gt; &lt;count&gt; &lt;time-format&gt;</code></pre>
+<div class="table-wrap"><table><thead><tr><th>Part</th><th>Meaning</th></tr></thead><tbody><tr><td><code>&lt;interface&gt;</code></td><td>Interface to sniff, such as <code>wan1</code>. Use <code>any</code> for all interfaces.</td></tr><tr><td><code>&#x27;&lt;filter&gt;&#x27;</code></td><td>Filter in quotes (single or double). No filter = everything is shown.</td></tr><tr><td><code>&lt;verbose&gt;</code></td><td>How much of each packet to print (table below)</td></tr><tr><td><code>&lt;count&gt;</code></td><td>How many packets to show. <code>0</code> = until you press Ctrl+C.</td></tr><tr><td><code>&lt;time-format&gt;</code></td><td><code>a</code> = absolute UTC time, <code>l</code> = local time. Leave off for relative time.</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Verbose</th><th>Prints</th></tr></thead><tbody><tr><td>1</td><td>Packet header</td></tr><tr><td>2</td><td>Header and IP data</td></tr><tr><td>3</td><td>Header and Ethernet data (if available)</td></tr><tr><td><strong>4</strong></td><td><strong>Header with interface name ← good default</strong></td></tr><tr><td>5</td><td>Header and IP data with interface name</td></tr><tr><td>6</td><td>Header and Ethernet data with interface name (use this to export to Wireshark)</td></tr></tbody></table></div>
+<p>Filter syntax: <code>&#x27;[[src|dst] host &lt;host1&gt;] [[src|dst] host &lt;host2&gt;] [[arp|ip|gre|esp|udp|tcp] [port_no]] [[arp|ip|gre|esp|udp|tcp] [port_no]]&#x27;</code></p>
+<h2>Filter examples</h2>
+<div class="table-wrap"><table><thead><tr><th>To capture</th><th>Filter</th></tr></thead><tbody><tr><td>One host</td><td><code>&#x27;host 192.168.1.1&#x27;</code></td></tr><tr><td>Traffic between two hosts</td><td><code>&#x27;host 192.168.1.1 and host 192.168.1.2&#x27;</code></td></tr><tr><td>Host and port 443</td><td><code>&#x27;host 192.168.1.1 and port 443&#x27;</code></td></tr><tr><td>Host, but not port 443</td><td><code>&#x27;host 192.168.1.1 and !port 443&#x27;</code></td></tr><tr><td>Host or port 443</td><td><code>&#x27;host 192.168.1.1 or port 443&#x27;</code></td></tr><tr><td>Anything except port 443</td><td><code>&#x27;!port 443&#x27;</code></td></tr><tr><td>A subnet</td><td><code>&#x27;net x.x.x.x/xx&#x27;</code></td></tr><tr><td>Source host to destination host</td><td><code>&#x27;src host x.x.x.x and dst host x.x.x.x&#x27;</code></td></tr><tr><td>Source subnet to destination host</td><td><code>&#x27;src net x.x.x.x/xx and dst host x.x.x.x&#x27;</code></td></tr><tr><td>UDP only</td><td><code>&#x27;udp&#x27;</code></td></tr><tr><td>ARP only</td><td><code>&#x27;arp&#x27;</code></td></tr><tr><td>TCP SYN packets only</td><td><code>&#x27;tcp[13]&amp;2==2&#x27;</code></td></tr><tr><td>RDP or ping</td><td><code>&#x27;tcp port 3389 or icmp&#x27;</code></td></tr><tr><td>SNMP</td><td><code>&#x27;udp port 161&#x27;</code></td></tr><tr><td>A source MAC (here 00:09:0f:89:10:ea)</td><td><code>&quot;(ether[6:4]=0x00090f89) and (ether[10:2]=0x10ea)&quot;</code></td></tr></tbody></table></div>
+<p>A bigger example: several hosts, minus the noise:</p>
+<pre class="code"><code class="language-bash">diagnose sniffer packet any &#x27;(host 2.2.2.2 or host 3.3.3.2) and not tcp port 443 and not tcp port 22 and not tcp port 445 and not arp and not icmp&#x27; 6 0 a</code></pre>
+<p>Source: Fortinet KB 11186 (<code>kb.fortinet.com/kb/documentLink.do?externalId=11186</code>; the old KB link may no longer work).</p>
+<h2>Worked examples</h2>
+<pre class="code"><code class="language-bash">diagnose sniffer packet any &#x27;host 8.8.8.8&#x27; 4 4 l
+diagnose sniffer packet any &#x27;host 8.8.8.8 and dst port 53&#x27; 4 10 a
+diagnose sniffer packet wan1 &#x27;dst port (80 or 443)&#x27; 2 50 l
+diagnose sniffer packet any &#x27;net 2001:db8::/32&#x27; 6 1000 l     # IPv6 subnet
+diagnose sniffer packet &lt;tunnel-name&gt; &#x27;icmp&#x27;                 # inside a VPN tunnel</code></pre>
+<h2>LLDP and CDP (what switch is this port plugged into?)</h2>
+<pre class="code"><code class="language-bash">diagnose sniffer packet port1 &#x27;ether proto 0x88cc&#x27; 4 1 a      # LLDP
+diagnose sniffer packet port1 &#x27;ether[20:2] == 0x2000&#x27; 6 1 a   # CDP</code></pre>
+<h2>Example: troubleshooting DHCP</h2>
+<p>SSH session 1: debug the DHCP server (or relay):</p>
+<pre class="code"><code class="language-bash">diagnose debug application dhcps -1
+diagnose debug enable
+# or, for a relay:
+diagnose debug application dhcprelay -1</code></pre>
+<p>SSH session 2: watch the packets and the leases:</p>
+<pre class="code"><code class="language-bash">diagnose sniffer packet any &quot;port 67 and port 68&quot; 4 0 l
+execute dhcp lease-list &lt;interface&gt;</code></pre>
+<div class="table-wrap"><table><thead><tr><th>Debug application</th><th>What it is</th></tr></thead><tbody><tr><td>dhcps</td><td>DHCP server</td></tr><tr><td>dhcp6s</td><td>DHCPv6 server</td></tr><tr><td>dhcprelay</td><td>DHCP relay daemon</td></tr><tr><td>dhcp6r</td><td>DHCPv6 relay</td></tr><tr><td>dhcpc</td><td>DHCP client</td></tr><tr><td>dhcp6c</td><td>DHCPv6 client</td></tr></tbody></table></div>
+<p>Wireshark capture filters for DHCP: <a href="https://osqa-ask.wireshark.org/questions/26828/whats-the-capture-filter-for-a-dhcp-option" rel="noopener" target="_blank">DHCP options</a> · <a href="https://osqa-ask.wireshark.org/questions/57013/trying-to-read-dhcp-packets-between-clients-and-servers" rel="noopener" target="_blank">client/server packets</a> (old Wireshark Q&amp;A site; may be gone).</p>
+<p>For following a packet through the firewall&#x27;s decisions (routing, policy, NAT), see <strong>Debug flow</strong>.</p>
+    </article>
+  </main>
+  <aside class="sidebar"><section class="widget"><h2 class="widget-title">Special events / announcements</h2><div class="widget-body"><p>Welcome to 2026. We have no idea what we&#8217;re doing either.</p></div></section><section class="widget"><h2 class="widget-title">Popular posts</h2><div class="widget-body"><ul>
+  <li><a href="/for-fun/home/">Working out with Hulk</a></li>
+  <li><a href="/after-hours-web-fun/">After-hours Web fun</a></li>
+</ul></div></section><section class="widget"><h2 class="widget-title">Disclaimer(s)</h2><div class="widget-body"><p>Everything here is meant for informational or entertainment purposes and not
+intended to offend. Let me know if you see anything that should be changed or
+removed.</p>
+<p>Also, please follow best practices before using any scripts or provided info by
+testing in a lab/dev/test environment &#8211; before touching your production
+space.</p></div></section></aside>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; What2no &middot; <a href="/">Home</a></p>
+  </div>
+</footer>
+<script>
+/* Live date/time to match Newsup's header_data_enable/header_time_enable.
+   Client-side because a static file can't hold a running clock. */
+(function () {
+  var el = document.getElementById('clock');
+  if (!el) return;
+  var D = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
+      M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function ord(n) {
+    if (n > 3 && n < 21) return 'th';
+    return ['th','st','nd','rd'][n % 10] || 'th';
+  }
+  function tick() {
+    var d = new Date(),
+        h = d.getHours(), m = d.getMinutes(), s = d.getSeconds(),
+        ap = h < 12 ? 'a.m.' : 'p.m.', hh = h % 12 || 12;
+    el.textContent = D[d.getDay()] + '. ' + M[d.getMonth()] + ' ' + d.getDate()
+      + ord(d.getDate()) + ', ' + d.getFullYear() + '  '
+      + hh + ':' + ('0' + m).slice(-2) + ':' + ('0' + s).slice(-2) + ' ' + ap;
+  }
+  tick(); setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
