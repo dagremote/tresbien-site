@@ -9,21 +9,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-.labbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99;
-  display:flex;gap:6px;align-items:center;padding:6px;border-radius:999px;
-  background:rgba(17,17,17,.88);backdrop-filter:blur(8px);color:#fff;
-  font:500 13px/1 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);
-  max-width:calc(100% - 24px);overflow-x:auto;white-space:nowrap}
-.labbar span{padding:0 10px;opacity:.7}
-.labbar a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px}
-.labbar a:hover{background:rgba(255,255,255,.14)}
-.labbar a.on{background:#fff;color:#111}
-.labbar label{padding:0 4px 0 10px;opacity:.75}
-.labbar select{appearance:none;-webkit-appearance:none;border:0;border-radius:999px;cursor:pointer;
-  padding:8px 34px 8px 14px;font:600 13px/1.2 system-ui,sans-serif;color:#111;
-  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23111'/%3E%3C/svg%3E") no-repeat right 13px center}
-.labbar select:focus{outline:2px solid #818cf8;outline-offset:2px}
-
 body{margin:0;background:#f4f4f6;color:#111;font:16px/1.6 Inter,system-ui,sans-serif}
 .wrap{max-width:1080px;margin:0 auto;padding:56px 20px 110px}
 h1{font-size:2.6rem;letter-spacing:-.03em;margin:0 0 8px}
@@ -41,6 +26,22 @@ h1{font-size:2.6rem;letter-spacing:-.03em;margin:0 0 8px}
 <body><div class="wrap">
 <h1>Style lab</h1>
 <p class="sub">Use the <b>Style</b> pull-down at the bottom of any page to switch looks. Four directions for a new What2no home page. Each one uses the real menu, home-page text and Notion content, and every link goes to the live pages. The current home page is unchanged. Pick one, or mix parts of several.</p>
-<div class="opts"><a class="opt" href="/style-lab/bento/"><span class="k" style="background:#4f46e5">A</span><h2>Bento grid</h2><p>A dashboard of rounded cards in different sizes, each one a section of the site with live content in it. Light and dark mode, frosted sticky header.</p><ul><li>Bento grid layout</li><li>Light/dark toggle</li><li>Glass (blurred) sticky header</li><li>Live content in cards</li><li>Big-type hero with two calls to action</li></ul></a><a class="opt" href="/style-lab/terminal/"><span class="k" style="background:#0f172a">B</span><h2>Dev docs / terminal</h2><p>Dark, technical, built like a modern documentation site: a sidebar tree, a command palette (press Ctrl K or /), and a &#x27;recently updated&#x27; list.</p><ul><li>Command palette search (Ctrl K)</li><li>Docs-style sidebar navigation</li><li>Monospace accents, dark first</li><li>Recently updated feed from Notion</li><li>Path-style breadcrumbs</li></ul></a><a class="opt" href="/style-lab/editorial/"><span class="k" style="background:#b4441a">C</span><h2>Editorial / digital garden</h2><p>Calm and personal, like a well-set magazine or an indie-web home page: large serif type, a numbered index of sections and a /now block.</p><ul><li>Big serif display type</li><li>Numbered section index</li><li>&#x27;/now&#x27; page block</li><li>Generous whitespace, single column</li><li>Warm paper palette</li></ul></a><a class="opt" href="/style-lab/brutal/"><span class="k" style="background:#ff6b9a">D</span><h2>Neo-brutalist</h2><p>Loud and playful, matching the site&#x27;s humour: thick black outlines, hard shadows, bright blocks, a scrolling marquee and sticker labels.</p><ul><li>Neo-brutalism (hard shadows, thick borders)</li><li>Bright colour blocks</li><li>Marquee ticker</li><li>Sticker / rotated labels</li><li>Chunky hover motion</li></ul></a></div>
+<div class="opts"><a class="opt" href="/style-lab/bento/"><span class="k" style="background:#4f46e5">A</span><h2>Bento grid</h2><p>A dashboard of rounded cards in different sizes, each one a section of the site with live content in it. Light and dark mode, frosted sticky header.</p><ul><li>Bento grid layout</li><li>Light/dark toggle</li><li>Glass (blurred) sticky header</li><li>Live content in cards</li><li>Big-type hero with two calls to action</li></ul></a><a class="opt" href="/style-lab/terminal/"><span class="k" style="background:#0f172a">B</span><h2>Dev docs / terminal</h2><p>Dark, technical, built like a modern documentation site: a sidebar tree, a command palette (press Ctrl K or /), and a &#x27;recently updated&#x27; list.</p><ul><li>Command palette search (Ctrl K)</li><li>Docs-style sidebar navigation</li><li>Monospace accents, dark first</li><li>Recently updated feed from Notion</li><li>Path-style breadcrumbs</li></ul></a><a class="opt" href="/"><span class="k" style="background:#b4441a">C</span><h2>Editorial / digital garden</h2><p>Calm and personal, like a well-set magazine or an indie-web home page: large serif type, a numbered index of sections and a /now block.</p><ul><li>Big serif display type</li><li>Numbered section index</li><li>&#x27;/now&#x27; page block</li><li>Generous whitespace, single column</li><li>Warm paper palette</li></ul></a><a class="opt" href="/style-lab/brutal/"><span class="k" style="background:#ff6b9a">D</span><h2>Neo-brutalist</h2><p>Loud and playful, matching the site&#x27;s humour: thick black outlines, hard shadows, bright blocks, a scrolling marquee and sticker labels.</p><ul><li>Neo-brutalism (hard shadows, thick borders)</li><li>Bright colour blocks</li><li>Marquee ticker</li><li>Sticker / rotated labels</li><li>Chunky hover motion</li></ul></a></div>
 <p class="note">Shared by all four: no sidebar widgets, a responsive layout that works on a phone, a single clear call to action, and a footer sitemap instead of deep menus. These pages are hidden from search engines.</p>
-</div><nav class="labbar" aria-label="Style lab"><label for="labsel">Style</label><select id="labsel" onchange="if(this.value)location.href=this.value"><option value="" selected disabled>Pick a style…</option><option value="/style-lab/current/">Current style (today)</option><option value="/style-lab/bento/">A · Bento grid</option><option value="/style-lab/terminal/">B · Dev docs / terminal</option><option value="/style-lab/editorial/">C · Editorial / digital garden</option><option value="/style-lab/brutal/">D · Neo-brutalist</option></select><a href="/style-lab/">About the options</a></nav></body></html>
+</div><style>
+.labbar{position:fixed;left:14px;bottom:14px;z-index:99;
+  display:flex;gap:6px;align-items:center;padding:6px;border-radius:999px;
+  background:rgba(17,17,17,.88);backdrop-filter:blur(8px);color:#fff;
+  font:500 13px/1 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);
+  max-width:calc(100% - 28px);white-space:nowrap;opacity:.92}
+.labbar:hover{opacity:1}
+.labbar span{padding:0 10px;opacity:.7}
+.labbar a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px}
+.labbar a:hover{background:rgba(255,255,255,.14)}
+.labbar a.on{background:#fff;color:#111}
+.labbar label{padding:0 4px 0 10px;opacity:.75}
+.labbar select{appearance:none;-webkit-appearance:none;border:0;border-radius:999px;cursor:pointer;
+  padding:8px 34px 8px 14px;font:600 13px/1.2 system-ui,sans-serif;color:#111;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23111'/%3E%3C/svg%3E") no-repeat right 13px center}
+.labbar select:focus{outline:2px solid #818cf8;outline-offset:2px}
+</style><nav class="labbar" aria-label="Style lab"><label for="labsel">Style</label><select id="labsel" onchange="if(this.value)location.href=this.value"><option value="" selected disabled>Pick a style…</option><option value="/style-lab/current/">Old style (WordPress look)</option><option value="/style-lab/bento/">A · Bento grid</option><option value="/style-lab/terminal/">B · Dev docs / terminal</option><option value="/">C · Editorial / digital garden (the site)</option><option value="/style-lab/brutal/">D · Neo-brutalist</option><option value="/style-lab/">About the options…</option></select></nav></body></html>
