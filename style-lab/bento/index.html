@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A · Bento grid · Style lab · What2no</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+.labbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99;
+  display:flex;gap:6px;align-items:center;padding:6px;border-radius:999px;
+  background:rgba(17,17,17,.88);backdrop-filter:blur(8px);color:#fff;
+  font:500 13px/1 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);
+  max-width:calc(100% - 24px);overflow-x:auto;white-space:nowrap}
+.labbar span{padding:0 10px;opacity:.7}
+.labbar a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px}
+.labbar a:hover{background:rgba(255,255,255,.14)}
+.labbar a.on{background:#fff;color:#111}
+.labbar label{padding:0 4px 0 10px;opacity:.75}
+.labbar select{appearance:none;-webkit-appearance:none;border:0;border-radius:999px;cursor:pointer;
+  padding:8px 34px 8px 14px;font:600 13px/1.2 system-ui,sans-serif;color:#111;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23111'/%3E%3C/svg%3E") no-repeat right 13px center}
+.labbar select:focus{outline:2px solid #818cf8;outline-offset:2px}
+
+:root{--bg:#f4f4f6;--card:#fff;--fg:#0f1115;--muted:#667085;--line:#e6e7eb;
+  --accent:#4f46e5;--accent2:#0ea5e9;--soft:#eef2ff;--shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.06)}
+[data-theme=dark]{--bg:#0b0c10;--card:#15171d;--fg:#eceef3;--muted:#9aa1ae;--line:#262a33;
+  --accent:#818cf8;--accent2:#38bdf8;--soft:#1e2033;--shadow:none}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;transition:background .2s,color .2s}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;backdrop-filter:saturate(1.6) blur(14px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:18px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;
+  text-decoration:none;font-size:1.1rem}
+.brand img{width:34px;height:34px;border-radius:9px;object-fit:cover}
+.nav{display:flex;gap:2px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav>li{position:relative}
+.nav a,.nav button{display:block;padding:8px 12px;border-radius:10px;font:500 .92rem Inter,sans-serif;
+  color:var(--fg);background:none;border:0;cursor:pointer;text-decoration:none}
+.nav>li>a:hover,.nav button:hover{background:var(--soft)}
+.nav ul{display:none;position:absolute;top:100%;left:0;min-width:240px;list-style:none;
+  margin:6px 0 0;padding:6px;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.14)}
+.nav li.has:hover ul,.nav li.has:focus-within ul{display:block}
+.nav ul a{font-size:.9rem}.nav ul a:hover{background:var(--soft)}
+.toggle{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;
+  width:38px;height:38px;cursor:pointer;font-size:1rem}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:64px 0 40px}
+.kicker{display:inline-flex;gap:8px;align-items:center;font-size:.82rem;font-weight:600;
+  color:var(--accent);background:var(--soft);padding:6px 12px;border-radius:999px}
+h1{font-size:clamp(2.3rem,5vw,3.9rem);line-height:1.04;letter-spacing:-.035em;margin:18px 0 16px;font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--muted);font-size:1.08rem;max-width:56ch;margin:0 0 26px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:12px;
+  font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--card)}
+.btn.primary{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.btn:hover{transform:translateY(-1px)}
+.pic{margin:0;border-radius:24px;overflow:hidden;position:relative;box-shadow:var(--shadow)}
+.pic img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.pic figcaption{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.6);color:#fff;
+  font-size:.85rem;padding:6px 10px;border-radius:10px;backdrop-filter:blur(6px)}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(170px,auto);
+  gap:16px;padding:8px 0 64px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;position:relative;
+  text-decoration:none;transition:transform .15s,border-color .15s;overflow:hidden}
+a.card:hover,.card:has(h3 a:hover){transform:translateY(-2px);border-color:var(--accent)}
+.card h3{margin:0;font-size:1.15rem;letter-spacing:-.01em}
+.card h3 a{text-decoration:none}.card h3 a::after{content:" →";color:var(--muted)}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:1.25rem;background:var(--soft)}
+.w2{grid-column:span 2}.h2{grid-row:span 2}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:.76rem;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--accent)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;margin-top:6px}
+.cols h4{grid-column:1/-1;margin:10px 0 2px;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.cols a{font-size:.9rem;text-decoration:none;padding:3px 0;border-bottom:1px dashed transparent}
+.cols a:hover{color:var(--accent)}
+.reads{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:8px}
+.reads li{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:12px;background:var(--bg);font-size:.92rem}
+.reads small{color:var(--muted);white-space:nowrap}
+.big{font-size:3rem;font-weight:800;letter-spacing:-.04em;line-height:1}
+.photo{padding:0;justify-content:flex-end;color:#fff;background:#000 center/cover}
+.photo div{padding:22px;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.photo p{color:rgba(255,255,255,.8)}
+.links{display:flex;flex-direction:column;gap:2px}
+.links a{text-decoration:none;font-size:.93rem;padding:4px 0}.links a:hover{color:var(--accent)}
+footer{border-top:1px solid var(--line);padding:40px 0 90px;color:var(--muted);font-size:.9rem}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:24px}
+.map h4{margin:0 0 8px;color:var(--fg);font-size:.85rem}
+.map ul{list-style:none;margin:0;padding:0}.map li{margin:4px 0}.map a{text-decoration:none}
+.map a:hover{color:var(--accent)}
+@media (max-width:900px){.hero{grid-template-columns:1fr;padding-top:36px}
+  .bento{grid-template-columns:1fr 1fr}.nav{display:none}}
+@media (max-width:560px){.bento{grid-template-columns:1fr}.w2{grid-column:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="/style-lab/bento/"><img src="/assets/2021/09/open-24-hrs.gif" alt="">What2no</a>
+  <ul class="nav"><li class="has"><button type="button">Tech</button><ul><li><a href="/tech-resources-landing-page/">Damage Report</a></li><li><a href="/home-networking/">Home-networking</a></li><li><a href="/tech-resources-landing-page/battle-station-wfh-style/">Battle station (WFH style)</a></li></ul></li><li class="has"><button type="button">Automation</button><ul><li><a href="/home-automation-2/">Home Automation</a></li><li><a href="/home-automation-2/bedroom-lighting/">Bedroom-lighting fun</a></li><li><a href="/samsung-frame-tv/">Samsung Frame TV</a></li></ul></li><li class="has"><button type="button">Fun</button><ul><li><a href="/after-hours-web-fun/">After-hours</a></li><li><a href="/guitar-landing/">Guitar-main</a></li><li><a href="/guitar-links/">Guitar links</a></li><li><a href="/books-landing-page/">Reading room</a></li><li><a href="/for-fun/subcartoons-funnies-memes/">Cartoons-funnies-memes</a></li><li><a href="/brake-job/">Jeep brake job</a></li><li><a href="/for-fun/home/">Working out with the Hulk</a></li><li><a href="/mighty-oaks-from-little-acorns-grow/">Mighty oaks - from little acorns grow</a></li><li><a href="/dogs-and-more-dogs/">Dogs and more dogs</a></li></ul></li><li><a href="/friends-alies/">Friends</a></li><li class="has"><button type="button">About</button><ul><li><a href="/about-2/">About this site</a></li><li><a href="/resume/">Resume and experience summary</a></li></ul></li><li><a href="/contact/">Contact</a></li></ul>
+  <button class="toggle" id="tg" aria-label="Toggle dark mode">◐</button>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="kicker">📍 Bienvenue · Ottawa/Gatineau, Canada</span>
+      <h1>Welcome to the <em>bottom of the Internet.</em></h1>
+      <p class="lede">You have wandered off the Superhighway and crash-landed in the Ottawa/Gatineau area of Canada. This site is mainly used for testing, but is also a useful home to information on a few professional and personal interests. Contact is welcome on items of mutual interest.</p>
+      <div class="cta"><a class="btn primary" href="/tech-resources-landing-page/">💥 Open the Damage Report</a>
+        <a class="btn" href="/books-landing-page/">📚 Reading room</a></div>
+    </div>
+    <figure class="pic"><img src="/assets/2021/12/Streetsign-1024x536.webp" alt="Street sign"><figcaption>Pro tip: don&#x27;t follow me, I&#x27;m lost too.</figcaption></figure>
+  </section>
+  <section class="bento">
+    <div class="card w2 h2"><div class="ico">💥</div>
+      <h3><a href="/tech-resources-landing-page/">Damage Report</a></h3>
+      <p>Field notes from mistakes, data pulled from the wreck, lessons learned the hard way.</p>
+      <div class="chips"><span class="chip">20 field-manual pages</span><span class="chip">32 tech links</span></div>
+      <div class="cols"><h4>General purpose</h4><a href="/tech-resources-landing-page/online-tools/">Online tools</a><a href="/tech-resources-landing-page/downloads/">Downloads</a><a href="/tech-resources-landing-page/active-directory/">Active Directory</a><a href="/tech-resources-landing-page/exchange-powershell/">Exchange PowerShell</a><a href="/tech-resources-landing-page/general-purpose-scripts/">General-purpose scripts</a><h4>Fortinet</h4><a href="/tech-resources-landing-page/packet-capture-sniffer/">Packet capture (sniffer)</a><a href="/tech-resources-landing-page/debug-flow/">Debug flow</a><a href="/tech-resources-landing-page/utm-and-fortiguard/">UTM and FortiGuard</a><a href="/tech-resources-landing-page/misc/">Misc</a><a href="/tech-resources-landing-page/ha-high-availability/">HA (high availability)</a><a href="/tech-resources-landing-page/vpn-ipsec/">VPN (IPsec)</a><a href="/tech-resources-landing-page/authentication/">Authentication</a><a href="/tech-resources-landing-page/network-and-routing/">Network and routing</a><a href="/tech-resources-landing-page/sessions/">Sessions</a><a href="/tech-resources-landing-page/system-health/">System health</a></div></div>
+    <div class="card w2"><div class="ico">📚</div>
+      <h3><a href="/books-landing-page/">Now reading</a></h3>
+      <ul class="reads"><li><span>James Bond Series</span><small>Ian Fleming</small></li><li><span>The Void Trilogy</span><small>Peter F. Hamilton</small></li><li><span>First Law World (Standalones)</span><small>Joe Abercrombie</small></li><li><span>El Borak Stories</span><small>Robert E. Howard (Creator of Conan)</small></li><li><span>Conan Series</span><small>Robert E. Howard</small></li></ul></div>
+    <a class="card" href="/"><div class="ico">🎸</div>
+      <div class="big">14</div><h3>Guitar links</h3><p>Free lessons and tools that actually help.</p></a>
+    <a class="card" href="/after-hours-web-fun/"><div class="ico">🌙</div>
+      <div class="big">30</div><h3>After-hours</h3><p>Links for when the work laptop is closed.</p></a>
+    <a class="card w2 photo" href="/brake-job/" style="background-image:url('/assets/2020/06/cropped-cropped-20181021_120813-2.webp')">
+      <div><h3>Jeep brake job</h3><p>What could possibly go wrong.</p></div></a>
+    <div class="card"><div class="ico">🏠</div><h3>Automation</h3><div class="links"><a href="/home-automation-2/">Home Automation</a><a href="/home-automation-2/bedroom-lighting/">Bedroom-lighting fun</a><a href="/samsung-frame-tv/">Samsung Frame TV</a></div></div>
+    <div class="card"><div class="ico">👋</div><h3>About</h3>
+      <div class="links"><a href="/about-2/">About this site</a>
+      <a href="/resume/">Resume</a><a href="/contact/">Contact</a></div></div>
+  </section>
+</main>
+<footer><div class="wrap"><div class="map"><div><h4>Tech</h4><ul><li><a href="/tech-resources-landing-page/">Damage Report</a></li><li><a href="/home-networking/">Home-networking</a></li><li><a href="/tech-resources-landing-page/battle-station-wfh-style/">Battle station (WFH style)</a></li></ul></div><div><h4>Automation</h4><ul><li><a href="/home-automation-2/">Home Automation</a></li><li><a href="/home-automation-2/bedroom-lighting/">Bedroom-lighting fun</a></li><li><a href="/samsung-frame-tv/">Samsung Frame TV</a></li></ul></div><div><h4>Fun</h4><ul><li><a href="/after-hours-web-fun/">After-hours</a></li><li><a href="/guitar-landing/">Guitar-main</a></li><li><a href="/guitar-links/">Guitar links</a></li><li><a href="/books-landing-page/">Reading room</a></li><li><a href="/for-fun/subcartoons-funnies-memes/">Cartoons-funnies-memes</a></li><li><a href="/brake-job/">Jeep brake job</a></li><li><a href="/for-fun/home/">Working out with the Hulk</a></li><li><a href="/mighty-oaks-from-little-acorns-grow/">Mighty oaks - from little acorns grow</a></li><li><a href="/dogs-and-more-dogs/">Dogs and more dogs</a></li></ul></div><div><h4>Friends</h4><ul><li><a href="/friends-alies/">Friends</a></li></ul></div><div><h4>About</h4><ul><li><a href="/about-2/">About this site</a></li><li><a href="/resume/">Resume and experience summary</a></li></ul></div><div><h4>Contact</h4><ul><li><a href="/contact/">Contact</a></li></ul></div></div>
+  <p style="margin-top:28px">© What2no · Things you shouldn't try at home, or anywhere really.</p></div></footer>
+<nav class="labbar" aria-label="Style lab"><label for="labsel">Style</label><select id="labsel" onchange="if(this.value)location.href=this.value"><option value="/style-lab/current/">Current style (today)</option><option value="/style-lab/bento/" selected>A · Bento grid</option><option value="/style-lab/terminal/">B · Dev docs / terminal</option><option value="/style-lab/editorial/">C · Editorial / digital garden</option><option value="/style-lab/brutal/">D · Neo-brutalist</option></select><a href="/style-lab/">About the options</a></nav>
+<script>
+const r=document.documentElement,k="lab-theme",s=localStorage.getItem(k);
+r.dataset.theme=s||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+document.getElementById("tg").onclick=()=>{r.dataset.theme=r.dataset.theme=="dark"?"light":"dark";localStorage.setItem(k,r.dataset.theme)};
+</script>
+</body></html>

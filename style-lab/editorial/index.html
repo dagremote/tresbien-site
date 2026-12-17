@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>C · Editorial · Style lab · What2no</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,600&family=Source+Serif+4:ital,wght@0,400;1,400&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<style>
+.labbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99;
+  display:flex;gap:6px;align-items:center;padding:6px;border-radius:999px;
+  background:rgba(17,17,17,.88);backdrop-filter:blur(8px);color:#fff;
+  font:500 13px/1 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);
+  max-width:calc(100% - 24px);overflow-x:auto;white-space:nowrap}
+.labbar span{padding:0 10px;opacity:.7}
+.labbar a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px}
+.labbar a:hover{background:rgba(255,255,255,.14)}
+.labbar a.on{background:#fff;color:#111}
+.labbar label{padding:0 4px 0 10px;opacity:.75}
+.labbar select{appearance:none;-webkit-appearance:none;border:0;border-radius:999px;cursor:pointer;
+  padding:8px 34px 8px 14px;font:600 13px/1.2 system-ui,sans-serif;color:#111;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23111'/%3E%3C/svg%3E") no-repeat right 13px center}
+.labbar select:focus{outline:2px solid #818cf8;outline-offset:2px}
+
+:root{--bg:#f5f0e6;--fg:#1c1a16;--muted:#6f685c;--line:#d9d0bf;--accent:#b4441a;--card:#fbf8f2}
+@media (prefers-color-scheme:dark){:root{--bg:#171512;--fg:#ece5d8;--muted:#a39a8a;--line:#36312a;--accent:#f08a5d;--card:#1f1c18}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.7 "Source Serif 4",Georgia,serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:780px;margin:0 auto;padding:0 24px}
+.wide{max-width:1100px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:22px 24px}
+.mark{font:italic 600 1.6rem Fraunces,serif;letter-spacing:-.02em;text-decoration:none}
+.mark span{color:var(--accent)}
+header nav{display:flex;gap:22px;font:500 .78rem Inter,sans-serif;text-transform:uppercase;letter-spacing:.12em}
+header nav a{text-decoration:none;color:var(--muted)}header nav a:hover{color:var(--fg)}
+.hero{padding:80px 0 40px}
+.eyebrow{font:600 .75rem Inter,sans-serif;text-transform:uppercase;letter-spacing:.18em;color:var(--accent)}
+h1{font:400 clamp(2.6rem,7vw,5.2rem)/1.02 Fraunces,serif;letter-spacing:-.035em;margin:18px 0 26px}
+h1 i{color:var(--accent)}
+.intro{font-size:1.22rem;color:var(--muted);max-width:60ch}
+.intro::first-letter{float:left;font:600 4.2rem/.85 Fraunces,serif;padding:6px 10px 0 0;color:var(--fg)}
+figure{margin:50px auto}
+figure img{width:100%;display:block;border-radius:4px;filter:saturate(.9)}
+figcaption{font:italic .95rem "Source Serif 4",serif;color:var(--muted);margin-top:10px;text-align:center}
+h2{font:500 .8rem Inter,sans-serif;text-transform:uppercase;letter-spacing:.18em;color:var(--muted);
+  border-top:1px solid var(--fg);padding-top:14px;margin:70px 0 10px;display:flex;justify-content:space-between}
+.index{list-style:none;margin:0;padding:0}
+.index li a{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:baseline;padding:24px 0;
+  border-bottom:1px solid var(--line);text-decoration:none;transition:padding .2s}
+.index li a:hover{padding-left:10px}
+.index .n{font:400 1rem Fraunces,serif;color:var(--accent)}
+.index .t{font:400 clamp(1.6rem,3.4vw,2.3rem)/1.1 Fraunces,serif;letter-spacing:-.02em}
+.index .d{display:block;font-size:1rem;color:var(--muted);margin-top:6px}
+.index .ar{font-family:Inter,sans-serif;color:var(--muted)}
+.now{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.now h3{font:600 1.25rem Fraunces,serif;margin:10px 0}
+.now ul{list-style:none;padding:0;margin:0}
+.now li{padding:10px 0;border-bottom:1px dotted var(--line);font-size:1rem}
+.now li small{display:block;color:var(--muted);font:italic .9rem "Source Serif 4",serif}
+.now a{text-decoration-color:var(--line);text-underline-offset:3px}
+.stamp{font:.8rem Inter,sans-serif;color:var(--muted)}
+footer{margin-top:90px;border-top:1px solid var(--line);padding:30px 0 100px;font:.85rem Inter,sans-serif;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:var(--muted)}
+@media (max-width:700px){header nav{display:none}.now{grid-template-columns:1fr}.index li a{grid-template-columns:40px 1fr}.index .ar{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap wide">
+  <a class="mark" href="/style-lab/editorial/">What2no<span>.</span></a>
+  <nav><a href="/tech-resources-landing-page/">Damage Report</a><a href="/books-landing-page/">Reading</a><a href="/about-2/">About</a><a href="/contact/">Contact</a></nav>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">Bienvenue · Ottawa/Gatineau, Canada</div>
+    <h1>Things you shouldn't try at home, <i>or anywhere really.</i></h1>
+    <p class="intro">You have wandered off the Superhighway and crash-landed in the Ottawa/Gatineau area of Canada. This site is mainly used for testing, but is also a useful home to information on a few professional and personal interests. Contact is welcome on items of mutual interest.</p>
+  </section>
+  <figure><img src="/assets/2021/12/Streetsign-1024x536.webp" alt="Street sign"><figcaption>Pro tip: don&#x27;t follow me, I&#x27;m lost too.</figcaption></figure>
+  <h2><span>The index</span><span>06 sections</span></h2>
+  <ol class="index"><li><a href="/tech-resources-landing-page/"><span class="n">01</span><span><span class="t">Damage Report</span><span class="d">Field notes from mistakes. 20 field-manual pages on Fortinet and general IT, and 32 links worth keeping.</span></span><span class="ar">→</span></a></li><li><a href="/books-landing-page/"><span class="n">02</span><span><span class="t">Reading room</span><span class="d">152 books: what&#x27;s on the nightstand, what was worth it, and what wasn&#x27;t.</span></span><span class="ar">→</span></a></li><li><a href="/"><span class="n">03</span><span><span class="t">Guitar</span><span class="d">14 free resources from people who teach better than they need to.</span></span><span class="ar">→</span></a></li><li><a href="/after-hours-web-fun/"><span class="n">04</span><span><span class="t">After-hours</span><span class="d">30 links for when the work laptop is finally closed.</span></span><span class="ar">→</span></a></li><li><a href="/home-automation-2/"><span class="n">05</span><span><span class="t">Home automation</span><span class="d">Lights, a Frame TV and other things that now need firmware updates.</span></span><span class="ar">→</span></a></li><li><a href="/brake-job/"><span class="n">06</span><span><span class="t">Mishaps &amp; projects</span><span class="d">A Jeep brake job, workouts with the Hulk, dogs, and acorns that became oaks.</span></span><span class="ar">→</span></a></li></ol>
+  <h2><span>Now</span><span class="stamp">from Notion, at build time</span></h2>
+  <div class="now">
+    <div><h3>On the nightstand</h3><ul><li>James Bond Series<small>Ian Fleming · On Book 3 (Moonraker).</small></li><li>The Void Trilogy<small>Peter F. Hamilton</small></li><li>First Law World (Standalones)<small>Joe Abercrombie · Reading the three standalone books before his latest trilogy.</small></li><li>El Borak Stories<small>Robert E. Howard (Creator of Conan) · On story #2.</small></li><li>Conan Series<small>Robert E. Howard · Finished story #1.</small></li></ul></div>
+    <div><h3>Lately in the field manual</h3><ul><li><a href="/tech-resources-landing-page/online-tools/">Online tools</a><small>General purpose · updated 2026-12-17</small></li><li><a href="/tech-resources-landing-page/packet-capture-sniffer/">Packet capture (sniffer)</a><small>Fortinet · updated 2026-12-17</small></li><li><a href="/tech-resources-landing-page/debug-flow/">Debug flow</a><small>Fortinet · updated 2026-12-17</small></li><li><a href="/tech-resources-landing-page/downloads/">Downloads</a><small>General purpose · updated 2026-12-17</small></li><li><a href="/tech-resources-landing-page/utm-and-fortiguard/">UTM and FortiGuard</a><small>Fortinet · updated 2026-12-17</small></li></ul></div>
+  </div>
+</main>
+<footer><div class="wrap wide"><span>© What2no · Ottawa/Gatineau</span>
+  <span><a href="/resume/">Resume</a> · <a href="/friends-alies/">Friends</a> · <a href="/contact/">Contact</a></span></div></footer>
+<nav class="labbar" aria-label="Style lab"><label for="labsel">Style</label><select id="labsel" onchange="if(this.value)location.href=this.value"><option value="/style-lab/current/">Current style (today)</option><option value="/style-lab/bento/">A · Bento grid</option><option value="/style-lab/terminal/">B · Dev docs / terminal</option><option value="/style-lab/editorial/" selected>C · Editorial / digital garden</option><option value="/style-lab/brutal/">D · Neo-brutalist</option></select><a href="/style-lab/">About the options</a></nav>
+</body></html>

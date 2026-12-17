@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>B · Dev docs / terminal · Style lab · What2no</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+.labbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99;
+  display:flex;gap:6px;align-items:center;padding:6px;border-radius:999px;
+  background:rgba(17,17,17,.88);backdrop-filter:blur(8px);color:#fff;
+  font:500 13px/1 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);
+  max-width:calc(100% - 24px);overflow-x:auto;white-space:nowrap}
+.labbar span{padding:0 10px;opacity:.7}
+.labbar a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px}
+.labbar a:hover{background:rgba(255,255,255,.14)}
+.labbar a.on{background:#fff;color:#111}
+.labbar label{padding:0 4px 0 10px;opacity:.75}
+.labbar select{appearance:none;-webkit-appearance:none;border:0;border-radius:999px;cursor:pointer;
+  padding:8px 34px 8px 14px;font:600 13px/1.2 system-ui,sans-serif;color:#111;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23111'/%3E%3C/svg%3E") no-repeat right 13px center}
+.labbar select:focus{outline:2px solid #818cf8;outline-offset:2px}
+
+:root{--bg:#0a0c0f;--panel:#0f1217;--card:#12161c;--fg:#d7dce3;--muted:#7d8794;--line:#1f252d;
+  --green:#4ade80;--cyan:#22d3ee;--amber:#fbbf24;--pink:#f472b6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.mono,code,kbd{font-family:"JetBrains Mono",ui-monospace,monospace}
+.top{position:sticky;top:0;z-index:20;height:56px;display:flex;align-items:center;gap:16px;padding:0 20px;
+  border-bottom:1px solid var(--line);background:rgba(10,12,15,.85);backdrop-filter:blur(10px)}
+.logo{font:700 15px "JetBrains Mono",monospace;color:var(--fg)}
+.logo b{color:var(--green)}
+.search{margin-left:auto;display:flex;align-items:center;gap:10px;min-width:260px;padding:7px 10px;
+  border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--muted);cursor:pointer;font:inherit}
+.search kbd{margin-left:auto;font-size:11px;border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.toplinks{display:flex;gap:4px}.toplinks a{padding:6px 10px;border-radius:6px;color:var(--muted);font-size:14px}
+.toplinks a:hover{color:var(--fg);background:var(--card)}
+.layout{display:grid;grid-template-columns:250px 1fr;min-height:calc(100vh - 56px)}
+.side{border-right:1px solid var(--line);padding:22px 14px 90px;position:sticky;top:56px;height:calc(100vh - 56px);overflow:auto;background:var(--panel)}
+.side h5{margin:18px 8px 6px;font:600 11px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.side a{display:block;padding:5px 8px;border-radius:6px;color:#aab3bf;font-size:14px}
+.side a:hover{background:var(--card);color:var(--fg)}
+.side a.on{color:var(--green);background:rgba(74,222,128,.08)}
+main{padding:40px clamp(20px,5vw,64px) 100px;max-width:1100px}
+.crumbs{font:13px "JetBrains Mono",monospace;color:var(--muted)}
+.crumbs b{color:var(--green)}
+h1{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.03em;line-height:1.1;margin:12px 0 10px}
+.sub{color:var(--muted);max-width:62ch;margin:0 0 28px}
+.term{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden;margin-bottom:36px}
+.term .tb{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.term .tb i{width:11px;height:11px;border-radius:50%;background:#2a3038}
+.term .tb i:nth-child(1){background:#ff5f57}.term .tb i:nth-child(2){background:#febc2e}.term .tb i:nth-child(3){background:#28c840}
+.term pre{margin:0;padding:18px 20px;font:13.5px/1.75 "JetBrains Mono",monospace;white-space:pre-wrap}
+.p{color:var(--green)}.c{color:var(--cyan)}.d{color:var(--muted)}
+.term a{color:var(--cyan);border-bottom:1px dotted}
+.cur{display:inline-block;width:8px;height:16px;background:var(--green);vertical-align:-3px;animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+h2{font-size:1.15rem;margin:40px 0 14px;display:flex;align-items:center;gap:10px}
+h2 code{font-size:12px;color:var(--muted);font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.tile{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:14px 16px;transition:border-color .15s,transform .15s}
+.tile:hover{border-color:var(--green);transform:translateY(-1px)}
+.tile .path{font:12px "JetBrains Mono",monospace;color:var(--muted)}
+.tile b{display:block;margin-top:4px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:10px 8px;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;color:var(--muted);font:12px "JetBrains Mono",monospace}
+.tag{font:11px "JetBrains Mono",monospace;padding:2px 7px;border-radius:5px;margin-left:8px}
+.t-fortinet{color:var(--amber);background:rgba(251,191,36,.1)}.t-general{color:var(--pink);background:rgba(244,114,182,.1)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--card)}
+.stat b{display:block;font:700 26px "JetBrains Mono",monospace;color:var(--fg)}
+.stat span{color:var(--muted);font-size:13px}
+.pal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.55);display:none;align-items:flex-start;justify-content:center;padding-top:12vh}
+.pal.open{display:flex}
+.pbox{width:min(640px,92vw);background:var(--panel);border:1px solid #2b323c;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.pbox input{width:100%;padding:16px 18px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--fg);font:16px Inter,sans-serif;outline:none}
+.pbox ul{list-style:none;margin:0;padding:6px;max-height:50vh;overflow:auto}
+.pbox li a{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:8px;font-size:14px}
+.pbox li a small{color:var(--muted);font:12px "JetBrains Mono",monospace}
+.pbox li.sel a{background:var(--card);color:var(--green)}
+@media (max-width:860px){.layout{grid-template-columns:1fr}.side{display:none}.toplinks{display:none}
+  .search{min-width:0}.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="logo" href="/style-lab/terminal/"><b>~/</b>what2no<span class="d">$</span></a>
+  <div class="toplinks"><a href="/tech-resources-landing-page/">Damage Report</a><a href="/books-landing-page/">Reading</a><a href="/contact/">Contact</a></div>
+  <button class="search" id="open">⌕ Search the site…<kbd>Ctrl K</kbd></button>
+</div>
+<div class="layout">
+  <nav class="side"><a class="on" href="/style-lab/terminal/">Home</a><h5>Tech</h5><a href="/tech-resources-landing-page/">Damage Report</a><a href="/home-networking/">Home-networking</a><a href="/tech-resources-landing-page/battle-station-wfh-style/">Battle station (WFH style)</a><h5>Automation</h5><a href="/home-automation-2/">Home Automation</a><a href="/home-automation-2/bedroom-lighting/">Bedroom-lighting fun</a><a href="/samsung-frame-tv/">Samsung Frame TV</a><h5>Fun</h5><a href="/after-hours-web-fun/">After-hours</a><a href="/guitar-landing/">Guitar-main</a><a href="/guitar-links/">Guitar links</a><a href="/books-landing-page/">Reading room</a><a href="/for-fun/subcartoons-funnies-memes/">Cartoons-funnies-memes</a><a href="/brake-job/">Jeep brake job</a><a href="/for-fun/home/">Working out with the Hulk</a><a href="/mighty-oaks-from-little-acorns-grow/">Mighty oaks - from little acorns grow</a><a href="/dogs-and-more-dogs/">Dogs and more dogs</a><h5>Friends</h5><a href="/friends-alies/">Friends</a><h5>About</h5><a href="/about-2/">About this site</a><a href="/resume/">Resume and experience summary</a><h5>Contact</h5><a href="/contact/">Contact</a><h5>Field manual</h5><a href="/tech-resources-landing-page/packet-capture-sniffer/">Packet capture (sniffer)</a><a href="/tech-resources-landing-page/debug-flow/">Debug flow</a><a href="/tech-resources-landing-page/utm-and-fortiguard/">UTM and FortiGuard</a><a href="/tech-resources-landing-page/misc/">Misc</a><a href="/tech-resources-landing-page/ha-high-availability/">HA (high availability)</a><a href="/tech-resources-landing-page/vpn-ipsec/">VPN (IPsec)</a><a href="/tech-resources-landing-page/authentication/">Authentication</a><a href="/tech-resources-landing-page/network-and-routing/">Network and routing</a></nav>
+  <main>
+    <div class="crumbs"><b>~</b> / home</div>
+    <h1>The bottom of the Internet.</h1>
+    <p class="sub">Network and security field notes, scripts, and links, plus guitars, books and a Jeep. Things you shouldn't try at home, or anywhere really.</p>
+    <div class="term"><div class="tb"><i></i><i></i><i></i></div><pre><span class="p">$</span> whoami
+<span class="d">network &amp; security tinkerer · Ottawa/Gatineau, Canada</span>
+<span class="p">$</span> cat welcome.txt
+You have wandered off the Superhighway and crash-landed in the Ottawa/Gatineau area of Canada. This site is mainly used for testing, but is also a useful home to information on a few professional and personal interests. Contact is welcome on items of mutual interest.
+<span class="p">$</span> ls ~/quick-access
+<a href="/tech-resources-landing-page/">damage-report/</a>   <a href="/">guitar-links/</a>   <a href="/books-landing-page/">reading-room/</a>   <a href="/after-hours-web-fun/">after-hours/</a>
+<span class="p">$</span> <span class="cur"></span></pre></div>
+    <div class="stats">
+      <div class="stat"><b>20</b><span>field-manual pages</span></div>
+      <div class="stat"><b>32</b><span>tech links</span></div>
+      <div class="stat"><b>152</b><span>books logged</span></div>
+      <div class="stat"><b>44</b><span>other links</span></div>
+    </div>
+    <h2>Field manual <code>// damage-report</code></h2>
+    <div class="grid"><a class="tile" href="/tech-resources-landing-page/online-tools/"><span class="path">~/damage-report/general/</span><b>Online tools</b></a><a class="tile" href="/tech-resources-landing-page/downloads/"><span class="path">~/damage-report/general/</span><b>Downloads</b></a><a class="tile" href="/tech-resources-landing-page/active-directory/"><span class="path">~/damage-report/general/</span><b>Active Directory</b></a><a class="tile" href="/tech-resources-landing-page/exchange-powershell/"><span class="path">~/damage-report/general/</span><b>Exchange PowerShell</b></a><a class="tile" href="/tech-resources-landing-page/general-purpose-scripts/"><span class="path">~/damage-report/general/</span><b>General-purpose scripts</b></a><a class="tile" href="/tech-resources-landing-page/packet-capture-sniffer/"><span class="path">~/damage-report/fortinet/</span><b>Packet capture (sniffer)</b></a><a class="tile" href="/tech-resources-landing-page/debug-flow/"><span class="path">~/damage-report/fortinet/</span><b>Debug flow</b></a><a class="tile" href="/tech-resources-landing-page/utm-and-fortiguard/"><span class="path">~/damage-report/fortinet/</span><b>UTM and FortiGuard</b></a></div>
+    <h2>Recently updated <code>// from Notion</code></h2>
+    <table><tr><td><a href="/tech-resources-landing-page/online-tools/">Online tools</a><span class="tag t-general">General purpose</span></td><td>2026-12-17</td></tr><tr><td><a href="/tech-resources-landing-page/packet-capture-sniffer/">Packet capture (sniffer)</a><span class="tag t-fortinet">Fortinet</span></td><td>2026-12-17</td></tr><tr><td><a href="/tech-resources-landing-page/debug-flow/">Debug flow</a><span class="tag t-fortinet">Fortinet</span></td><td>2026-12-17</td></tr><tr><td><a href="/tech-resources-landing-page/downloads/">Downloads</a><span class="tag t-general">General purpose</span></td><td>2026-12-17</td></tr><tr><td><a href="/tech-resources-landing-page/utm-and-fortiguard/">UTM and FortiGuard</a><span class="tag t-fortinet">Fortinet</span></td><td>2026-12-17</td></tr><tr><td><a href="/tech-resources-landing-page/active-directory/">Active Directory</a><span class="tag t-general">General purpose</span></td><td>2026-12-17</td></tr></table>
+  </main>
+</div>
+<div class="pal" id="pal"><div class="pbox"><input id="q" placeholder="Jump to a page… (try 'vpn', 'guitar', 'jeep')" autocomplete="off"><ul id="res"></ul></div></div>
+<nav class="labbar" aria-label="Style lab"><label for="labsel">Style</label><select id="labsel" onchange="if(this.value)location.href=this.value"><option value="/style-lab/current/">Current style (today)</option><option value="/style-lab/bento/">A · Bento grid</option><option value="/style-lab/terminal/" selected>B · Dev docs / terminal</option><option value="/style-lab/editorial/">C · Editorial / digital garden</option><option value="/style-lab/brutal/">D · Neo-brutalist</option></select><a href="/style-lab/">About the options</a></nav>
+<script>
+const P=[{"t": "Damage Report", "u": "/tech-resources-landing-page/", "g": "Tech"}, {"t": "Home-networking", "u": "/home-networking/", "g": "Tech"}, {"t": "Battle station (WFH style)", "u": "/tech-resources-landing-page/battle-station-wfh-style/", "g": "Tech"}, {"t": "Home Automation", "u": "/home-automation-2/", "g": "Automation"}, {"t": "Bedroom-lighting fun", "u": "/home-automation-2/bedroom-lighting/", "g": "Automation"}, {"t": "Samsung Frame TV", "u": "/samsung-frame-tv/", "g": "Automation"}, {"t": "After-hours", "u": "/after-hours-web-fun/", "g": "Fun"}, {"t": "Guitar-main", "u": "/guitar-landing/", "g": "Fun"}, {"t": "Guitar links", "u": "/guitar-links/", "g": "Fun"}, {"t": "Reading room", "u": "/books-landing-page/", "g": "Fun"}, {"t": "Cartoons-funnies-memes", "u": "/for-fun/subcartoons-funnies-memes/", "g": "Fun"}, {"t": "Jeep brake job", "u": "/brake-job/", "g": "Fun"}, {"t": "Working out with the Hulk", "u": "/for-fun/home/", "g": "Fun"}, {"t": "Mighty oaks - from little acorns grow", "u": "/mighty-oaks-from-little-acorns-grow/", "g": "Fun"}, {"t": "Dogs and more dogs", "u": "/dogs-and-more-dogs/", "g": "Fun"}, {"t": "Friends", "u": "/friends-alies/", "g": "Friends"}, {"t": "About this site", "u": "/about-2/", "g": "About"}, {"t": "Resume and experience summary", "u": "/resume/", "g": "About"}, {"t": "Contact", "u": "/contact/", "g": "Contact"}, {"t": "Online tools", "u": "/tech-resources-landing-page/online-tools/", "g": "Field manual \u00b7 General purpose"}, {"t": "Packet capture (sniffer)", "u": "/tech-resources-landing-page/packet-capture-sniffer/", "g": "Field manual \u00b7 Fortinet"}, {"t": "Debug flow", "u": "/tech-resources-landing-page/debug-flow/", "g": "Field manual \u00b7 Fortinet"}, {"t": "Downloads", "u": "/tech-resources-landing-page/downloads/", "g": "Field manual \u00b7 General purpose"}, {"t": "UTM and FortiGuard", "u": "/tech-resources-landing-page/utm-and-fortiguard/", "g": "Field manual \u00b7 Fortinet"}, {"t": "Active Directory", "u": "/tech-resources-landing-page/active-directory/", "g": "Field manual \u00b7 General purpose"}, {"t": "Misc", "u": "/tech-resources-landing-page/misc/", "g": "Field manual \u00b7 Fortinet"}, {"t": "Exchange PowerShell", "u": "/tech-resources-landing-page/exchange-powershell/", "g": "Field manual \u00b7 General purpose"}, {"t": "HA (high availability)", "u": "/tech-resources-landing-page/ha-high-availability/", "g": "Field manual \u00b7 Fortinet"}, {"t": "General-purpose scripts", "u": "/tech-resources-landing-page/general-purpose-scripts/", "g": "Field manual \u00b7 General purpose"}, {"t": "VPN (IPsec)", "u": "/tech-resources-landing-page/vpn-ipsec/", "g": "Field manual \u00b7 Fortinet"}, {"t": "Authentication", "u": "/tech-resources-landing-page/authentication/", "g": "Field manual \u00b7 Fortinet"}, {"t": "Network and routing", "u": "/tech-resources-landing-page/network-and-routing/", "g": "Field manual \u00b7 Fortinet"}, {"t": "Sessions", "u": "/tech-resources-landing-page/sessions/", "g": "Field manual \u00b7 Fortinet"}, {"t": "System health", "u": "/tech-resources-landing-page/system-health/", "g": "Field manual \u00b7 Fortinet"}, {"t": "Log and disk", "u": "/tech-resources-landing-page/log-and-disk/", "g": "Field manual \u00b7 Fortinet"}, {"t": "Wi-Fi and FortiSwitch", "u": "/tech-resources-landing-page/wi-fi-and-fortiswitch/", "g": "Field manual \u00b7 Fortinet"}, {"t": "Cloud and tokens", "u": "/tech-resources-landing-page/cloud-and-tokens/", "g": "Field manual \u00b7 Fortinet"}, {"t": "System services", "u": "/tech-resources-landing-page/system-services/", "g": "Field manual \u00b7 Fortinet"}, {"t": "FortiAnalyzer and FortiManager", "u": "/tech-resources-landing-page/fortianalyzer-and-fortimanager/", "g": "Field manual \u00b7 Fortinet"}],pal=document.getElementById("pal"),q=document.getElementById("q"),res=document.getElementById("res");let sel=0,hits=[];
+function draw(){const s=q.value.toLowerCase();hits=P.filter(p=>(p.t+" "+p.g).toLowerCase().includes(s)).slice(0,12);sel=Math.min(sel,hits.length-1);
+ res.innerHTML=hits.map((p,i)=>`<li class="${i==sel?"sel":""}"><a href="${p.u}">${p.t.replace(/</g,"&lt;")}<small>${p.g.replace(/</g,"&lt;")}</small></a></li>`).join("")}
+function open(){pal.classList.add("open");q.value="";sel=0;draw();q.focus()}
+document.getElementById("open").onclick=open;
+pal.onclick=e=>{if(e.target==pal)pal.classList.remove("open")};
+addEventListener("keydown",e=>{if((e.key=="k"&&(e.ctrlKey||e.metaKey))||(e.key=="/"&&!pal.classList.contains("open"))){e.preventDefault();open()}
+ else if(e.key=="Escape")pal.classList.remove("open");
+ else if(pal.classList.contains("open")&&e.key=="ArrowDown"){sel=Math.min(sel+1,hits.length-1);draw();e.preventDefault()}
+ else if(pal.classList.contains("open")&&e.key=="ArrowUp"){sel=Math.max(sel-1,0);draw();e.preventDefault()}
+ else if(pal.classList.contains("open")&&e.key=="Enter"&&hits[sel])location.href=hits[sel].u});
+q.oninput=()=>{sel=0;draw()};
+</script>
+</body></html>
